@@ -5,7 +5,7 @@ A small, browser-only theater seat map built with HTML, CSS, and JavaScript. Ope
 ## What it does
 
 - Draws a 10 × 10 seat map and marks unavailable seats.
-- Lets a visitor select one available seat and reserve it in the current page session.
+- Lets a visitor select multiple available seats and shows the total in Nigerian naira.
 - On narrow screens, groups seats into four areas that can be opened separately.
 - Includes movie, date, and time selectors in the interface.
 
@@ -15,7 +15,7 @@ No build step or package installation is required. Open `index.html` in a modern
 
 ## Current limitations
 
-This is a front-end demonstration, not a live ticketing service. The initial unavailable seats are randomized on each page load; reservations are held only in memory and are lost on refresh. The movie and showtime controls are visual inputs and are not connected to seat availability. There is no payment processing or server-side booking.
+This is a front-end demonstration, not a live ticketing service. The unavailable seats use a stable sample layout. Reservations are held only in memory and are lost on refresh. Choosing a movie changes the displayed seat price; date and time are not connected to seat availability. There is no payment processing or server-side booking.
 
 ## Files
 

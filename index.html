@@ -4,19 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Theater Seat Map</title>
+    <title>Theatre Seating Map — choose your seats</title>
+    <meta name="description" content="Preview a cinema seat map, choose seats for a screening, and save a local booking summary.">
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <div class="title">
-        <h1>Theather Online Booking Platform</h1>
+        <h1>Find your perfect seats</h1>
+        <p>Choose a film and screening, then reserve your seats.</p>
     </div>
 
     <div class="Movieschoosing">
 
-        <label for="">Movies Available :</label>
-        <select name="" id="origin" style="color: black;">
+        <label for="origin">Movie</label>
+        <select name="movie" id="origin" style="color: black;">
             <option value="1">Avatar</option>
             <option value="2">Aquaman</option>
             <option value="3">Moana</option>
@@ -26,26 +28,21 @@
             <option value="7">Now You See Me</option>
         </select>
 
-        <label for="">Date and Time :</label>
-        <select name="" id="Screenday" style="color: black;">
-            <option value="" id="" disabled selected hidden>Day to watch</option>
-            <option value="">16th june, 2024</option>
-            <option value="">26th june, 2024</option>
-            <option value="">30th june, 2024</option>
-        </select>
+        <label for="Screenday">Screening date</label>
+        <input type="date" id="Screenday" name="date" required>
 
         
-        <label for="">Time :</label>
-        <select name="" id="Screentime" style="color: black;">
-            <option value="" id="" disabled selected hidden>When to watch</option>
-            <option value="">6:30pm-7:45pm</option>
-            <option value="">8:30am-7:45am</option>
-            <option value="">11:50am-12:15pm</option>
+        <label for="Screentime">Showtime</label>
+        <select name="time" id="Screentime" style="color: black;">
+            <option value="14:00">2:00 PM</option>
+            <option value="17:30">5:30 PM</option>
+            <option value="20:00">8:00 PM</option>
         </select>
 
     </div>
 
-    <div class="status">
+    <p class="screen-label">SCREEN</p>
+    <div class="status" aria-label="Seat availability legend">
 
         <div class="seat">
             <p>Available</p>
@@ -60,7 +57,7 @@
 
     </div>
 
-    <section class="seat-map">
+    <section class="seat-map" aria-label="Cinema seat map">
         <!-- This is where the seat map will be dynamically generated -->
     </section>
 
@@ -68,16 +65,19 @@
 
     <div class="summary">
 
-        <p class="text">Seat Price : <span id="priceperseat">&nbsp;</span> NGN &nbsp; | &nbsp;
-            Seat selected :
-            <span id="count">0</span> seat &nbsp;|&nbsp;
-            Total payment : <span id="total">0</span> NGN
+        <p class="text" aria-live="polite">Per seat: <span id="priceperseat"></span> NGN &nbsp; | &nbsp;
+            Selected: <span id="count">0</span> &nbsp;|&nbsp;
+            Estimated total: <span id="total">0</span> NGN
             <button id="back-button" style="display:none;">Back to Areas</button>
         </p>
-        <button id="reserve-button" style="display:none;">Reserve Seat </button>
+        <button id="reserve-button" style="display:none;">Confirm seats</button>
 
     </div>
 
+    <p class="local-note">Demo booking only. Your seat selection is saved in this browser and is not shared with a cinema or other devices. No payment is taken.</p>
+    <section id="booking-confirmation" class="booking-confirmation" aria-live="polite" hidden></section>
+
+    <script src="booking-store.js"></script>
     <script src="app.js"></script>
 </body>
 

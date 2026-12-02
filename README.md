@@ -1,24 +1,32 @@
 # Theater Seating Map
 
-A small, browser-only theater seat map built with HTML, CSS, and JavaScript. Open `index.html` to try the prototype.
+A responsive, browser-only theatre seat booking prototype built with HTML, CSS, and JavaScript.
 
 ## What it does
 
-- Draws a 10 × 10 seat map and marks unavailable seats.
-- Lets a visitor select multiple available seats and shows the total in Nigerian naira.
+- Shows a stable 10 × 10 demo seat map with unavailable seats.
+- Lets a visitor select seats, see the estimated total in Nigerian naira, and save a screening-specific booking summary.
+- Stores the selected seats in local browser storage so they remain unavailable after a refresh on the same device.
+- Provides a local booking reference, print summary, and cancellation controls.
 - On narrow screens, groups seats into four areas that can be opened separately.
-- Includes movie, date, and time selectors in the interface.
+- Includes movie, date, and showtime selectors; different screenings have separate seat availability.
 
 ## Run locally
 
-No build step or package installation is required. Open `index.html` in a modern browser. If your browser restricts local files, serve the repository with any static file server.
+No runtime dependencies or build step are required. Serve the repository with any static file server and open the local URL. Run the checks with `npm test` (Node.js 18 or later).
 
 ## Current limitations
 
-This is a front-end demonstration, not a live ticketing service. The unavailable seats use a stable sample layout. Reservations are held only in memory and are lost on refresh. Choosing a movie changes the displayed seat price; date and time are not connected to seat availability. There is no payment processing or server-side booking.
+This is a front-end demonstration, not a live ticketing service. Sample unavailable seats use a stable layout. Saved bookings exist only in the current browser profile: they are not shared with a cinema, another visitor, or another device. The local reference is not a real ticket, and the app takes no payment. Movies and prices are configured in `app.js`; this demo does not provide an admin panel or cloud-managed theatres.
 
 ## Files
 
 - `index.html` — booking form and page structure
 - `style.css` — layout and responsive styling
 - `app.js` — seat generation, selection, and reservation behavior
+- `booking-store.js` — screening keys and local reservation storage
+- `test/booking-store.test.cjs` — booking storage and page smoke tests
+
+## Customize the demo
+
+Edit the movie list and `seatPrices` in `app.js`. The seat layout, sample unavailable seats, and showtimes are demonstration data; a cinema should connect a server-side inventory and payment provider before selling tickets.

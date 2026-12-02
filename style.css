@@ -14,11 +14,12 @@ body {
     flex-direction: column;
     align-items: center;
 }
-.title, .Movieschoosing, .status, .summary {
+.title, .Movieschoosing, .status, .summary, .seat-map, .local-note, .booking-confirmation {
     width: min(100%, 760px);
 }
 .title { text-align: center; }
 .title h1 { margin: 0 0 24px; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.title p { margin: -14px 0 22px; color: #cbd5e1; }
 .Movieschoosing {
     display: flex;
     flex-wrap: wrap;
@@ -30,7 +31,7 @@ body {
     background: #1f2937;
 }
 .Movieschoosing label { font-weight: 600; }
-.Movieschoosing select {
+.Movieschoosing select, .Movieschoosing input {
     min-height: 40px;
     margin-right: 14px;
     padding: 7px 10px;
@@ -39,6 +40,7 @@ body {
     color: #111827;
     background: white;
 }
+.screen-label { width:min(460px,100%); margin:24px 0 -8px; padding:8px; border-radius:100% 100% 10px 10px; background:#334155; color:#e2e8f0; text-align:center; letter-spacing:.3em; font-size:.75rem; }
 .status {
     display: flex;
     justify-content: center;
@@ -106,8 +108,21 @@ body {
 }
 .summary button:hover { background: #115e59; transform: none; }
 button:focus-visible, select:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.local-note { margin:12px auto; color:#cbd5e1; font-size:.85rem; text-align:center; }
+.booking-confirmation { margin:8px auto 24px; padding:18px; border:1px solid #22c55e; border-radius:14px; background:#162b2a; }
+.booking-confirmation h2 { margin:0 0 8px; color:#86efac; }
+.booking-confirmation p { margin:6px 0; line-height:1.5; }
+.booking-reference { color:#d1d5db; font-size:.9rem; }
+.booking-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.booking-actions button { padding:9px 13px; border:0; border-radius:8px; background:#0f766e; color:white; cursor:pointer; }
+.booking-actions .cancel-booking { background:#7f1d1d; }
+[hidden] { display:none !important; }
 @media (max-width: 560px) {
     .Movieschoosing { align-items: stretch; flex-direction: column; }
-    .Movieschoosing select { width: 100%; margin: 0 0 8px; }
-    .seat-map { grid-template-columns: repeat(5, 30px); }
+    .Movieschoosing select, .Movieschoosing input { width: 100%; margin: 0 0 8px; }
+    .seat-map { grid-template-columns: repeat(5, minmax(28px, 30px)); gap:6px; padding:14px 8px; }
+    .summary { align-items:stretch; }
+    .summary p { width:100%; }
+    .summary button, .booking-actions button { min-height:44px; flex:1; }
 }
+@media print { :root { color-scheme:light; background:white; color:#111827; } body { background:white; padding:0; } .Movieschoosing,.status,.seat-map,.summary,.local-note,.screen-label,.title { display:none !important; } .booking-confirmation { width:100%; color:#111827; background:white; border-color:#94a3b8; } .booking-actions { display:none; } }

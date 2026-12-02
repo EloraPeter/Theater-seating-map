@@ -1,0 +1,12 @@
+{
+  "name": "theatre-seating-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Responsive browser-only theatre seating and local booking prototype",
+  "scripts": {
+    "test": "node test/booking-store.test.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
